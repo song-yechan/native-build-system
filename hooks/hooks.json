@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Native Build System Hooks - Hybrid configuration combining superpowers workflow with everything-claude-code automation",
+  "hooks": {
+    "SessionStart": [
+      {
+        "description": "Load previous session context for continuity",
+        "command": "bash ~/.claude/scripts/session-start.sh",
+        "timeout": 5000
+      }
+    ],
+    "PreToolUse": [
+      {
+        "description": "Suggest tmux for long-running commands",
+        "matcher": {
+          "tool": "Bash",
+          "command_pattern": "^(npm|pnpm|yarn|cargo|go|pytest|jest|vitest)"
+        },
+        "command": "echo 'Consider running in tmux for session persistence'",
+        "blocking": false
+      },
+      {
+        "description": "Review before git push",
+        "matcher": {
+          "tool": "Bash",
+          "command_pattern": "git push"
+        },
+        "command": "echo 'Review changes before push. Opening review...'",
+        "blocking": true
+      },
+      {
+        "description": "Block unnecessary documentation files",
+        "matcher": {
+          "tool": "Write",
+          "file_pattern": "\\.(md|txt)$",
+          "exclude_pattern": "(README|CHANGELOG|LICENSE|CLAUDE)"
+        },
+        "command": "echo 'BLOCKED: Only create documentation when explicitly requested'",
+        "blocking": true
+      },
+      {
+        "description": "Context window warning",
+        "matcher": {
+          "context_usage_above": 0.8
+        },
+        "command": "echo 'WARNING: Context usage > 80%. Consider compaction.'",
+        "blocking": false
+      }
+    ],
+    "PostToolUse": [
+      {
+        "description": "Auto-format TypeScript files with Prettier",
+        "matcher": {
+          "tool": "Edit",
+          "file_pattern": "\\.(ts|tsx|js|jsx)$"
+        },
+        "command": "npx prettier --write \"$FILE_PATH\" 2>/dev/null || true",
+        "timeout": 10000
+      },
+      {
+        "description": "TypeScript type check after edits",
+        "matcher": {
+          "tool": "Edit",
+          "file_pattern": "\\.(ts|tsx)$"
+        },
+        "command": "npx tsc --noEmit 2>&1 | head -20 || true",
+        "timeout": 30000
+      },
+      {
+        "description": "Warn about console.log statements",
+        "matcher": {
+          "tool": "Edit",
+          "file_pattern": "\\.(ts|tsx|js|jsx)$"
+        },
+        "command": "grep -n 'console.log' \"$FILE_PATH\" && echo 'WARNING: console.log detected' || true",
+        "blocking": false
+      },
+      {
+        "description": "Log PR creation for tracking",
+        "matcher": {
+          "tool": "Bash",
+          "command_pattern": "gh pr create"
+        },
+        "command": "echo 'PR created. Run: gh pr view --web'",
+        "blocking": false
+      }
+    ],
+    "PreCompact": [
+      {
+        "description": "Save session state before compaction",
+        "command": "bash ~/.claude/scripts/pre-compact.sh",
+        "timeout": 5000
+      }
+    ],
+    "Stop": [
+      {
+        "description": "Final console.log audit",
+        "command": "git diff --name-only HEAD~5 2>/dev/null | xargs -I{} grep -l 'console.log' {} 2>/dev/null | head -10 || true",
+        "timeout": 10000
+      },
+      {
+        "description": "Save session state on exit",
+        "command": "bash ~/.claude/scripts/session-end.sh",
+        "timeout": 5000
+      }
+    ]
+  }
+}
