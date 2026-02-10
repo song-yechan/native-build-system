@@ -99,14 +99,37 @@ Merge `hooks/hooks.json` into your `~/.claude/settings.json`:
 │   ├── e2e-runner.md    # Playwright E2E
 │   ├── refactor-cleaner.md
 │   └── doc-updater.md
-├── skills/              # 7-stage workflow
-│   ├── brainstorming/   # Phase 1
-│   ├── git-worktrees/   # Phase 2
-│   ├── planning/        # Phase 3
-│   ├── execution/       # Phase 4
-│   ├── tdd-cycle/       # Phase 5
-│   ├── code-review/     # Phase 6
-│   └── completion/      # Phase 7
+├── skills/
+│   ├── # ── 7-Stage Workflow ──
+│   ├── brainstorming/        # Phase 1 (+ Phase 0 Clarity Check)
+│   ├── git-worktrees/        # Phase 2
+│   ├── planning/             # Phase 3
+│   ├── execution/            # Phase 4
+│   ├── tdd-cycle/            # Phase 5
+│   ├── code-review/          # Phase 6
+│   ├── completion/           # Phase 7
+│   ├── # ── Clarification ──
+│   ├── clarify-vague/        # Thinking partner for requirement clarification
+│   ├── clarify-unknown/      # Strategy blind spot analysis (4-quadrant)
+│   ├── clarify-metamedium/   # Content vs Form lens (Alan Kay)
+│   ├── # ── Development ──
+│   ├── writing-plans/        # Detailed implementation plans
+│   ├── executing-plans/      # Batch execution with review checkpoints
+│   ├── subagent-driven-development/  # Fresh subagent per task + 2-stage review
+│   ├── dispatching-parallel-agents/  # Parallel agent coordination
+│   ├── using-git-worktrees/  # Isolated workspace setup
+│   ├── systematic-debugging/ # Root-cause analysis methodology
+│   ├── test-driven-development/  # RED-GREEN-REFACTOR discipline
+│   ├── tdd-workflow/         # Comprehensive TDD with E2E
+│   ├── verification-before-completion/  # Evidence-based completion
+│   ├── verification/         # Operational verification checklist
+│   ├── finishing-a-development-branch/  # Merge/PR/cleanup options
+│   ├── # ── Review & Quality ──
+│   ├── requesting-code-review/   # Code review dispatch
+│   ├── receiving-code-review/    # Review feedback handling
+│   ├── writing-skills/       # Skill authoring guide
+│   ├── using-superpowers/    # Skill discovery
+│   └── security-review/      # Security checklist
 ├── hooks/
 │   └── hooks.json       # Automation hooks
 ├── scripts/
@@ -121,16 +144,16 @@ Merge `hooks/hooks.json` into your `~/.claude/settings.json`:
 ## The 7-Stage Workflow
 
 ### Phase 1: Brainstorming
-**Ask before you code.** Clarify requirements, define acceptance criteria.
+**Ask before you code.** Auto-detects vague requests and clarifies via hypothesis-driven questioning (Phase 0 Clarity Check) before designing. Uses `AskUserQuestion` with selectable options instead of open questions.
 
 ### Phase 2: Git Worktrees
-**Isolated development.** Create feature branches with worktrees for safe experimentation.
+**Isolated development.** Create feature branches with worktrees for safe experimentation. Required before `executing-plans` and `subagent-driven-development`.
 
 ### Phase 3: Planning
 **Detailed task breakdown.** Small tasks (2-5 min), exact file paths, TDD approach.
 
 ### Phase 4: Execution
-**Implement with agents.** Use tdd-guide for test-first development.
+**Implement with agents.** Use tdd-guide for test-first development. Never start on main/master without explicit consent.
 
 ### Phase 5: TDD Cycle
 **RED → GREEN → REFACTOR.** Ensure 80%+ coverage before proceeding.
@@ -140,6 +163,18 @@ Merge `hooks/hooks.json` into your `~/.claude/settings.json`:
 
 ### Phase 7: Completion
 **Evidence-based verification.** Prove success with test output, then merge/PR.
+
+## Clarification Skills
+
+Three lenses for clarity, usable standalone or integrated with the workflow:
+
+| Skill | Purpose | Trigger Examples |
+|-------|---------|------------------|
+| `clarify-vague` | Thinking partner for ambiguous requirements | "요구사항 정리", "spec this out", "뭘 원하는 건지" |
+| `clarify-unknown` | Strategy blind spot analysis (Known/Unknown 4-quadrant) | "뭘 놓치고 있지", "전략 점검", "blind spots" |
+| `clarify-metamedium` | Content vs Form perspective shift (Alan Kay) | "같은 방식이 안 먹혀", "다른 방법 없을까" |
+
+**Integration with Brainstorming:** When brainstorming detects a vague request, it automatically applies the `clarify-vague` protocol before entering the design phase. `clarify-vague` can also be used standalone as a pure thinking partner without entering the design pipeline.
 
 ## Agents
 
@@ -216,6 +251,12 @@ This project is a synthesis of:
   - Context window optimization strategies
   - 9 specialized agent definitions
   - MCP integration patterns
+
+- **[team-attention/plugins-for-claude-natives](https://github.com/team-attention/plugins-for-claude-natives)** by Team Attention
+  - Clarification skills (vague, unknown, metamedium)
+  - Hypothesis-driven questioning methodology
+  - Known/Unknown 4-quadrant framework
+  - Alan Kay's metamedium concept application
 
 ## License
 
